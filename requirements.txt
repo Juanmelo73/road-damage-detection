@@ -1,0 +1,13 @@
+numpy
+pandas
+matplotlib
+pillow
+opencv-python
+pyyaml
+scikit-learn
+torch
+torchvision
+torchmetrics
+pycocotools
+ultralytics
+kagglehub
