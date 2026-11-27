@@ -20,14 +20,26 @@
 2. **EDA.**
 3. **Modelo base:** fine-tuning de un detector preentrenado (candidato: YOLO de Ultralytics), entrenando en Kaggle o Colab con GPU.
 4. **Evaluación:** mAP, precisión, recall por clase, matriz de confusión y análisis de errores (prioridad: imágenes locales de Cali).
-5. **Demo (opcional):** Gradio o Streamlit, posiblemente en Hugging Face Spaces.
+5. **Demo:** app de celular en Flutter (`app/`) corriendo en un emulador Android, que llama a una API local en FastAPI (`api/`) que carga los modelos ya entrenados (`.pt`). Entrega el martes 2026-12-01, presentación solo en local.
+
+## Demo: entorno y decisiones
+
+- **Todo corre en WSL** (Ubuntu), porque el repo está ahí: Flutter SDK en `~/development/flutter`, Android SDK en `~/Android/Sdk`, JDK 17 de apt.
+- **El emulador corre en Windows** (AVD `Pixel_3a_API_34_extension_level_7_x86_64`, aceleración WHPX; no desactivar Hyper-V). WSL usa `networkingMode=mirrored` (en `C:\Users\juanm\.wslconfig`) para que el `adb` de WSL lo vea. No abrir Android Studio a la vez: su `adb` es de otra versión y choca en el puerto 5037.
+- **App:** creada con `flutter create --platforms=android,web --project-name road_damage_app --org io.github.juanmelo73 app`.
+- **API:** basarse siempre en la documentación oficial de FastAPI (fastapi.tiangolo.com). Instalada con `uv add "fastapi[standard]"`. Se ejecuta con `uv run fastapi dev` (desarrollo) o `uv run fastapi run` (escucha en `0.0.0.0`).
+- **Direcciones:** desde el emulador la API es `http://10.0.2.2:8000`. En el Chrome de Windows usar `127.0.0.1`, no `localhost` (en modo mirrored `localhost` se cuelga por IPv6).
+- **Plan de respaldo:** `flutter run -d web-server --web-port 8080` y abrir `http://127.0.0.1:8080` en Chrome con la vista de celular de DevTools.
+- **Pesos de los modelos** para la API en `models/` (ignorada en git).
+- **Red de la UAO:** el firewall bloquea `release-assets.githubusercontent.com`, de donde Gradle descarga su distribución. Gradle 9.5.0 ya está en la caché `~/.gradle`. Si Flutter pide otra versión de Gradle en esa red, descargarla de un mirror y verificarla con el SHA-256 oficial de `services.gradle.org`.
 
 ## Estado actual
 
-- Estructura: `data/raw`, `data/processed`, `notebooks/` (vacías con `.gitkeep`), `README.md`, `LICENSE`, `.gitignore`, `pyproject.toml`, `uv.lock`, `.python-version`.
+- Estructura: `data/raw`, `data/processed` (con `.gitkeep`), `notebooks/road_damage_detector.ipynb`, `app/` (plantilla de Flutter sin modificar), `api/` (vacía con `.gitkeep`), `models/` (local, ignorada), `README.md`, `LICENSE`, `.gitignore`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.python-version`.
 - Python 3.13.
-- **Siguiente paso:** Fase 1 (construcción del dataset). Pendiente: contar las imágenes disponibles en Drive y definir las clases.
-- Dependencias: numpy, pandas, matplotlib, pillow; ipykernel en el grupo dev. Regeneradas con `uv add` / `uv add --dev` (versiones estables más recientes a la fecha).
+- Entorno de la demo listo y probado (2026-11-27): la plantilla de Flutter compila y corre en el emulador, y el respaldo web funciona.
+- **Siguiente paso:** programar la API y la app (aún no iniciado).
+- Dependencias: las importadas por el notebook (torch, torchvision, torchmetrics, pycocotools, ultralytics, opencv-python, scikit-learn, pyyaml, kagglehub, numpy, pandas, matplotlib, pillow) y `fastapi[standard]`; ipykernel en el grupo dev. Todas instaladas con `uv add`.
 
 ## Herramientas y convenciones
 
