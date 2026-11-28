@@ -1,8 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Para llamar a la API local (http://10.0.2.2:8000) también en builds release -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="road_damage_app"
+        android:label="Road Damage Detection"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
