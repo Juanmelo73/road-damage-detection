@@ -11,8 +11,8 @@
 
 - Notebooks como columna vertebral, numerados por fase en `notebooks/`.
 - `src/` solo se crea cuando una función se repite entre notebooks.
-- Las carpetas se agregan a medida que el proyecto avanza, no por adelantado.
-- Datos y pesos de modelos **no** se versionan en git (dataset en Kaggle; modelos en Kaggle/Hugging Face).
+- Las carpetas se agregan a medida que el proyecto avanza, no por adelantado. No hay carpeta `data/`: el dataset vive en Kaggle (se eliminó el 2026-11-30 porque nunca se usó).
+- Datos y pesos de modelos **no** se versionan en git (dataset en Kaggle; pesos en Kaggle Models: `juanjosemelo/road-damage-detection/pyTorch/default`, explicado en `models/README.md`, que es lo único de `models/` que va a git).
 
 ### Fases
 
@@ -38,7 +38,7 @@
 
 ## Estado actual
 
-- Estructura: `data/raw`, `data/processed` (con `.gitkeep`), `notebooks/road_damage_detector.ipynb`, `app/` (app Flutter funcional con el diseño aplicado), `api/` (API con los pesos entrenados), `design/`, `capturas/` (capturas de la app en el emulador para la presentación y el video), `models/` (local, ignorada, con los pesos), `README.md`, `LICENSE`, `.gitignore`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.python-version`.
+- Estructura: `notebooks/` (`road_damage_detector.ipynb` de referencia, `road_damage_detector_v2.ipynb` de entrenamiento, `road_damage_detector_final.ipynb` final), `app/` (app Flutter funcional con el diseño aplicado), `api/` (API con los pesos entrenados), `design/`, `capturas/` (capturas de la app en el emulador para la presentación y el video), `models/` (local, ignorada, con los pesos), `README.md`, `LICENSE`, `.gitignore`, `pyproject.toml`, `uv.lock`, `requirements.txt`, `.python-version`.
 - Python 3.13.
 - Entorno de la demo listo y probado (2026-11-27): la plantilla de Flutter compila y corre en el emulador, y el respaldo web funciona.
 - API probada (2026-11-28) con los 4 modelos en modo prueba; el emulador la alcanza en `10.0.2.2:8000`.
@@ -52,6 +52,8 @@
 - Tanda 1 de mejoras en v2 (corrida D, 2026-11-29 21:20; épocas Faster 10, Mask 10, U-Net 40, YOLO 50): Faster/Mask R-CNN v2 (`VERSION_RCNN`), YOLO11s (`MODELO_YOLO`), U-Net con peso 2 para leve (`PESO_LEVE_UNET`), zoom aleatorio (`ESCALA_AUMENTO`), mejor época por mAP@50 en validación, modo `ENTRENAR = False` (`CARGAR_DE`), elección del mejor peso de cada modelo entre corridas en validación (`COMBINAR_MEJORES_CORRIDAS`, escribe `models/config.json` con `umbrales`, `arquitecturas` y `corridas`) y análisis de la ambigüedad leve/severo. La API lee `arquitecturas` para construir v1/v2. Prueba de 1 época: los 4 modelos entrenan sin falta de memoria en la GPU de 4 GB. Resultado en test (F1 por bache): Faster v2 0,40, Mask v2 0,43, U-Net 0,47, YOLO11s 0,31 (sin leves). La celda de combinar dejó en `models/`: Faster (D, v2, umbral 0,55), Mask (línea base, v1, 0,55), U-Net (D, 0,80), YOLO (línea base, YOLO11n, 0,25). Mejor por mAP@50 en validación: Mask R-CNN línea base (0,418); U-Net tiene el mejor F1 por bache en test en 3 de 4 corridas. La variación entre corridas (0,05–0,10 de F1) es del tamaño del efecto de los cambios. Resumen de corridas en un documento de Claude Docs ("Resumen de corridas de entrenamiento").
 - NMS agnóstico a la clase en v2 (`NMS_AGNOSTICO`, `IOU_NMS_AGNOSTICO = 0.5`): se aplica tras predecir (evaluación por bache, umbrales, figuras y API); el notebook incluye una tabla comparativa sin/con NMS en test. Motivo: ~60 % de los baches predichos como leves eran falsas alarmas y 15–25 % eran severos.
 - App probada con los pesos combinados (2026-11-30): APK debug recompilado (el instalado era anterior a los resultados por bache); 8 capturas en `capturas/` (fotos de test y validación externa copiadas a la galería del emulador). La primera predicción de cada modelo tarda varios segundos (GPU en frío). Si la app muestra "sin entrenar", es estado viejo del emulador: reiniciar la app con la API ya corriendo.
+- Pesos en Kaggle Models (2026-11-30): la subida con `kagglehub.model_upload` quedó privada y la API no permitió hacerla pública (403), así que se eliminó. Juan la sube a mano desde la web con los archivos de `C:\Users\juanm\Downloads\road-damage-detection-pesos` (4 `.pt` + `config.json`), slug `road-damage-detection`, framework PyTorch, variación `default`, licencia CC BY 4.0, para que coincida con `models/README.md`.
+- Notebook final `notebooks/road_damage_detector_final.ipynb` (2026-11-30): las 6 fases de la rúbrica + resumen, introducción, pipeline, resultados, discusión y conclusiones; **independiente** (no usa el repo: código de modelos copiado de `api/modelos.py`, dataset y pesos de Kaggle con `kagglehub`, sin token); no reentrena (remite a v2). mAP sobre predicciones crudas (R-CNN score_thresh 0,01, sin NMS) y F1 por bache con NMS + umbral de `config.json`, igual que v2. Probado fuera del repo y con caché limpia (63 s en GPU): mejor por mAP@50 val Mask R-CNN (0,418); prueba F1 por bache Mask 0,41, Faster 0,40, U-Net 0,47, YOLO 0,36; prioridad correcta 89 %, urgentes detectadas 39/40. Juan ejecuta Run All para dejar salidas.
 - **Siguiente paso:** presentación y video; corrida 2 opcional (`SEMILLA = 7`, `IMG_SIZE_YOLO = 640`, reentrenar solo YOLO y otro modelo). Pendiente opcional: íconos del launcher.
 - Dependencias: las importadas por el notebook (torch, torchvision, torchmetrics, pycocotools, ultralytics, opencv-python, scikit-learn, pyyaml, kagglehub, numpy, pandas, matplotlib, pillow) y `fastapi[standard]`; ipykernel en el grupo dev. Todas instaladas con `uv add`.
 
