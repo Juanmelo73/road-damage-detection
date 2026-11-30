@@ -391,60 +391,132 @@ class TarjetaModoPrueba extends StatelessWidget {
   }
 }
 
-/// Tarjeta principal del resultado.
-class TarjetaDiagnostico extends StatelessWidget {
-  const TarjetaDiagnostico({
+/// Número decimal con coma, como se escribe en español: 0.45 -> "0,45".
+String decimalEs(num valor, {int decimales = 2}) => valor.toStringAsFixed(decimales).replaceAll('.', ',');
+
+/// "1 bache detectado" / "3 baches detectados" / "Sin baches detectados".
+String textoTotalBaches(int total) => switch (total) {
+      0 => 'Sin baches detectados',
+      1 => '1 bache detectado',
+      _ => '$total baches detectados',
+    };
+
+/// "1 leve" / "2 leves" / "1 severo" / "2 severos".
+String textoConteoClase(String clase, int n) {
+  final nombre = clase == 'bache_severo' ? 'severo' : 'leve';
+  return n == 1 ? '1 $nombre' : '$n ${nombre}s';
+}
+
+/// Pastilla con el número de baches de una clase: cuadrito de color + "2 leves".
+class ChipConteo extends StatelessWidget {
+  const ChipConteo({super.key, required this.clase, required this.cantidad});
+  final String clase; // 'bache_leve' | 'bache_severo'
+  final int cantidad;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = estiloDe(clase);
+    return Container(
+      padding: const EdgeInsets.fromLTRB(Espacio.xs, Espacio.xs, Espacio.s + 2, Espacio.xs),
+      decoration: BoxDecoration(
+        color: AppColors.tarjeta,
+        borderRadius: BorderRadius.circular(Redondeo.s),
+        border: Border.all(color: e.acento),
+      ),
+      child: Row(
+        mainAxisSize: .min,
+        children: [
+          Container(
+            width: 22,
+            height: 22,
+            decoration: BoxDecoration(color: e.acento, borderRadius: BorderRadius.circular(Redondeo.s - 2)),
+            child: Icon(e.icono, size: 16, color: e.sobreAcento),
+          ),
+          const SizedBox(width: Espacio.s - 2),
+          Text(
+            textoConteoClase(clase, cantidad),
+            style: Theme.of(context).textTheme.titleSmall?.copyWith(
+              color: e.texto,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Tarjeta principal del resultado: cuántos baches hay y de qué clase (uno por detección).
+/// El color y el icono son los de la clase más grave presente (solo visual); el texto son los conteos.
+class TarjetaResumen extends StatelessWidget {
+  const TarjetaResumen({
     super.key,
-    required this.diagnostico,
+    required this.leves,
+    required this.severos,
     required this.modelo,
-    required this.detecciones,
     required this.tiempoMs,
+    required this.umbral,
   });
 
-  final String diagnostico; // 'buena' | 'bache_leve' | 'bache_severo'
+  final int leves;
+  final int severos;
   final String modelo;
-  final int detecciones;
   final int tiempoMs;
+  final double umbral;
 
   @override
   Widget build(BuildContext context) {
     final tema = Theme.of(context);
-    final e = estiloDe(diagnostico);
-    final textoDetecciones = detecciones == 1 ? '1 detección' : '$detecciones detecciones';
-    return Card(
-      color: e.fondo,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(Redondeo.l),
-        side: BorderSide(color: e.acento),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(Espacio.l),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 28,
-              backgroundColor: e.acento,
-              child: Icon(e.icono, size: 32, color: e.sobreAcento),
-            ),
-            const SizedBox(width: Espacio.l),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text('DIAGNÓSTICO', style: tema.textTheme.labelSmall?.copyWith(color: e.texto)),
-                  Text(e.nombre, style: tema.textTheme.headlineSmall?.copyWith(color: e.texto)),
-                  const SizedBox(height: Espacio.xs),
-                  Text(
-                    '$modelo · $textoDetecciones · $tiempoMs ms',
-                    style: tema.textTheme.bodySmall?.copyWith(
-                      color: e.texto,
-                      fontFeatures: const [FontFeature.tabularFigures()],
-                    ),
-                  ),
-                ],
+    final total = leves + severos;
+    final e = estiloDe(severos > 0 ? 'bache_severo' : (leves > 0 ? 'bache_leve' : 'buena'));
+    return Semantics(
+      liveRegion: true,
+      child: Card(
+        color: e.fondo,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(Redondeo.l),
+          side: BorderSide(color: e.acento),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(Espacio.l),
+          child: Row(
+            children: [
+              CircleAvatar(
+                radius: 28,
+                backgroundColor: e.acento,
+                child: Icon(e.icono, size: 32, color: e.sobreAcento),
               ),
-            ),
-          ],
+              const SizedBox(width: Espacio.l),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text('RESULTADO', style: tema.textTheme.labelSmall?.copyWith(color: e.texto)),
+                    Text(textoTotalBaches(total), style: tema.textTheme.headlineSmall?.copyWith(color: e.texto)),
+                    if (total > 0) ...[
+                      const SizedBox(height: Espacio.s),
+                      Wrap(
+                        spacing: Espacio.s,
+                        runSpacing: Espacio.s,
+                        children: [
+                          if (leves > 0) ChipConteo(clase: 'bache_leve', cantidad: leves),
+                          if (severos > 0) ChipConteo(clase: 'bache_severo', cantidad: severos),
+                        ],
+                      ),
+                    ],
+                    const SizedBox(height: Espacio.s),
+                    Text(
+                      '$modelo · $tiempoMs ms · umbral ${decimalEs(umbral)}',
+                      style: tema.textTheme.bodySmall?.copyWith(
+                        color: e.texto,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

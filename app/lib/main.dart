@@ -30,27 +30,56 @@ class RoadDamageApp extends StatelessWidget {
 }
 
 class Modelo {
-  Modelo({required this.clave, required this.nombre, required this.pesosEntrenados});
+  Modelo({required this.clave, required this.nombre, required this.pesosEntrenados, this.umbral});
 
   final String clave;
   final String nombre;
   final bool pesosEntrenados;
+  final double? umbral; // confianza mínima para contar un bache
 
-  factory Modelo.fromJson(Map<String, dynamic> j) =>
-      Modelo(clave: j['clave'], nombre: j['nombre'], pesosEntrenados: j['pesos_entrenados']);
+  factory Modelo.fromJson(Map<String, dynamic> j) => Modelo(
+        clave: j['clave'],
+        nombre: j['nombre'],
+        pesosEntrenados: j['pesos_entrenados'],
+        umbral: (j['umbral'] as num?)?.toDouble(),
+      );
 }
 
+/// Un bache detectado (una caja de la API).
+class Deteccion {
+  Deteccion({required this.clase, required this.confianza});
+
+  final String clase; // 'bache_leve' | 'bache_severo'
+  final double confianza; // 0..1
+
+  factory Deteccion.fromJson(Map<String, dynamic> j) =>
+      Deteccion(clase: j['clase'], confianza: (j['confianza'] as num).toDouble());
+}
+
+/// Respuesta de POST /predecir: resultados por bache, no una clase para toda la imagen.
 class Resultado {
-  Resultado(this.json) : imagen = base64Decode(json['imagen_anotada']);
+  Resultado(Map<String, dynamic> json)
+      : modelo = json['modelo'],
+        pesosEntrenados = json['pesos_entrenados'],
+        umbral = (json['umbral'] as num?)?.toDouble() ?? 0.5,
+        tiempoMs = json['tiempo_ms'],
+        imagen = base64Decode(json['imagen_anotada']),
+        detecciones = [
+          for (final d in json['detecciones'] as List) Deteccion.fromJson(d),
+        ]..sort((a, b) => b.confianza.compareTo(a.confianza)) {
+    final conteo = json['conteo'] as Map<String, dynamic>?;
+    leves = conteo?['bache_leve'] ?? detecciones.where((d) => d.clase == 'bache_leve').length;
+    severos = conteo?['bache_severo'] ?? detecciones.where((d) => d.clase == 'bache_severo').length;
+  }
 
-  final Map<String, dynamic> json;
+  final String modelo;
+  final bool pesosEntrenados;
+  final double umbral;
+  final num tiempoMs;
   final Uint8List imagen;
-
-  String get modelo => json['modelo'];
-  bool get pesosEntrenados => json['pesos_entrenados'];
-  String get diagnostico => json['diagnostico'];
-  List<dynamic> get detecciones => json['detecciones'];
-  num get tiempoMs => json['tiempo_ms'];
+  final List<Deteccion> detecciones; // de mayor a menor confianza
+  late final int leves;
+  late final int severos;
 }
 
 class PantallaPrincipal extends StatefulWidget {
@@ -210,6 +239,11 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                     const TextSpan(
                       text: '  (sin entrenar)',
                       style: TextStyle(fontSize: 14, color: AppColors.textoSecundario),
+                    )
+                  else if (m.umbral != null)
+                    TextSpan(
+                      text: '  · umbral ${decimalEs(m.umbral!)}',
+                      style: const TextStyle(fontSize: 14, color: AppColors.textoSecundario),
                     ),
                 ],
               ),
@@ -226,16 +260,23 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
       crossAxisAlignment: .stretch,
       children: [
         if (!r.pesosEntrenados) ...[const TarjetaModoPrueba(), const SizedBox(height: Espacio.m)],
-        TarjetaDiagnostico(
-          diagnostico: r.diagnostico,
+        TarjetaResumen(
+          leves: r.leves,
+          severos: r.severos,
           modelo: r.modelo,
-          detecciones: n,
           tiempoMs: r.tiempoMs.round(),
+          umbral: r.umbral,
         ),
         const SizedBox(height: Espacio.m),
-        MarcoImagen(imagen: Image.memory(r.imagen, fit: BoxFit.contain)),
+        MarcoImagen(
+          imagen: Image.memory(
+            r.imagen,
+            fit: BoxFit.contain,
+            semanticLabel: 'Imagen anotada: ${textoTotalBaches(n).toLowerCase()}',
+          ),
+        ),
         const SizedBox(height: Espacio.xl),
-        RotuloSeccion('Detecciones · $n'),
+        RotuloSeccion('Baches · $n'),
         Card(
           child: Column(
             children: [
@@ -246,10 +287,7 @@ class _PantallaPrincipalState extends State<PantallaPrincipal> {
                 ),
               for (var i = 0; i < n; i++) ...[
                 if (i > 0) const Divider(),
-                FilaDeteccion(
-                  clase: r.detecciones[i]['clase'],
-                  confianza: (r.detecciones[i]['confianza'] as num).toDouble(),
-                ),
+                FilaDeteccion(clase: r.detecciones[i].clase, confianza: r.detecciones[i].confianza),
               ],
             ],
           ),
