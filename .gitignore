@@ -8,13 +8,9 @@ __pycache__/
 # --- Jupyter ---
 .ipynb_checkpoints/
 
-# --- Datos (el dataset vive en Kaggle) ---
-data/**
-!data/**/
-!data/**/.gitkeep
-
 # --- Modelos y resultados de entrenamiento ---
-models/
+models/*
+!models/README.md
 runs/
 *.pt
 *.pth

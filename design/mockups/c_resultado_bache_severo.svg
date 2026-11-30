@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="740" viewBox="0 0 360 740">
+<defs><clipPath id="screen"><rect width="360" height="740"/></clipPath><filter id="sombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/></filter><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C7D3"/><stop offset="1" stop-color="#DDE3E8"/></linearGradient><linearGradient id="via" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E747B"/><stop offset="1" stop-color="#4E545B"/></linearGradient></defs>
+<g clip-path="url(#screen)">
+<rect x="0" y="0" width="360" height="740" rx="0" fill="#F5F6F8"/>
+<text x="16" y="112" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5560" text-anchor="start" letter-spacing="1">PASO 1 · ELIGE EL MODELO</text>
+<rect x="16.5" y="124.5" width="327" height="56" rx="12" fill="#FFFFFF" stroke="#76818C" stroke-width="1"/>
+<rect x="26" y="118" width="48" height="12" rx="0" fill="#F5F6F8"/>
+<rect x="26" y="124" width="48" height="6" rx="0" fill="#FFFFFF"/>
+<text x="30" y="128" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#4A5560" text-anchor="start">Modelo</text>
+<g transform="translate(28,140) scale(1.0)"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="#4A5560" stroke-width="2"/><rect x="10" y="10" width="4" height="4" fill="#4A5560"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="#4A5560" stroke-width="2"/></g>
+<text x="64" y="157" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1A1F25" text-anchor="start">YOLO</text>
+<g transform="translate(308,140) scale(1.0)"><path d="M7 10l5 5 5-5z" fill="#4A5560"/></g>
+<text x="16" y="206" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5560" text-anchor="start" letter-spacing="1">PASO 2 · ANALIZA UNA FOTO</text>
+<rect x="16" y="218" width="158" height="52" rx="12" fill="#1F4E79"/>
+<rect x="186" y="218" width="158" height="52" rx="12" fill="#DCE3EA"/>
+<g transform="translate(47,233) scale(0.9166666666666666)"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="#FFFFFF"/><circle cx="12" cy="13" r="4.2" fill="#1F4E79"/><circle cx="12" cy="13" r="2.6" fill="#FFFFFF"/></g>
+<text x="77" y="250" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start">Cámara</text>
+<g transform="translate(217,233) scale(0.9166666666666666)"><rect x="3" y="4" width="18" height="16" rx="2" fill="#1C2A36"/><path d="M6 17l4-5 3 3.5 2-2.5 3 4z" fill="#DCE3EA"/><circle cx="15.5" cy="8.5" r="1.6" fill="#DCE3EA"/></g>
+<text x="247" y="250" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1C2A36" text-anchor="start">Galería</text>
+<rect x="16.5" y="294.5" width="327" height="91" rx="16" fill="#FDE2DF" stroke="#C62828" stroke-width="1"/>
+<circle cx="60" cy="340" r="28" fill="#C62828"/>
+<g transform="translate(44,324) scale(1.3333333333333333)"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 9l6 6M15 9l-6 6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="104" y="324" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#6A110C" text-anchor="start" letter-spacing="1">DIAGNÓSTICO</text>
+<text x="104" y="352" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#6A110C" text-anchor="start">Bache severo</text>
+<text x="104" y="372" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#6A110C" text-anchor="start">YOLO · 3 detecciones · 412 ms</text>
+<clipPath id="marco398"><rect x="16" y="398" width="328" height="210" rx="16"/></clipPath>
+<g clip-path="url(#marco398)">
+<rect x="16" y="398" width="328" height="210" rx="0" fill="#1E252C"/>
+<g transform="translate(62.5,398)">
+<svg width="235" height="176" viewBox="0 0 235 176">
+<rect x="0" y="0" width="235" height="59.84" rx="0" fill="url(#cielo)"/>
+<path d="M0 59.84 L235 59.84 L235 176 L0 176z" fill="#8C9A7E"/>
+<path d="M94.0 59.84 L141.0 59.84 L246.75 176 L-11.75 176z" fill="url(#via)"/>
+<path d="M115.8 106.30400000000002 L119.2 106.30400000000002 L119.44 115.5968 L115.56 115.5968z" fill="#E8E2C8" opacity="0.85"/>
+<path d="M115.32 124.8896 L119.68 124.8896 L120.04 138.8288 L114.96 138.8288z" fill="#E8E2C8" opacity="0.85"/>
+<path d="M114.66 150.4448 L120.34 150.4448 L120.94 173.67680000000001 L114.06 173.67680000000001z" fill="#E8E2C8" opacity="0.85"/>
+<ellipse cx="65.8" cy="132.0" rx="31.584" ry="16.4736" fill="#33383D"/>
+<ellipse cx="67.8" cy="133.0" rx="21.056000000000004" ry="9.152000000000001" fill="#25292D"/>
+<rect x="28.2" y="109.12" width="75.2" height="45.760000000000005" rx="0" fill="none" stroke="#FF0000" stroke-width="3"/>
+<text x="32.2" y="120.12" font-family="'Roboto Mono', Consolas, monospace" font-size="9" font-weight="500" fill="#FF0000" text-anchor="start">bache_severo 0.91</text>
+<ellipse cx="159.79999999999998" cy="100.32" rx="19.74" ry="8.8704" fill="#33383D"/>
+<ellipse cx="161.79999999999998" cy="101.32" rx="13.160000000000002" ry="4.928000000000001" fill="#25292D"/>
+<rect x="136.29999999999998" y="88.0" width="47.0" height="24.64" rx="0" fill="none" stroke="#FFFF00" stroke-width="3"/>
+<text x="140.29999999999998" y="99.0" font-family="'Roboto Mono', Consolas, monospace" font-size="9" font-weight="500" fill="#FFFF00" text-anchor="start">bache_leve 0.74</text>
+<ellipse cx="88.125" cy="79.2" rx="14.805" ry="6.336" fill="#33383D"/>
+<ellipse cx="90.125" cy="80.2" rx="9.870000000000001" ry="3.5200000000000005" fill="#25292D"/>
+<rect x="70.5" y="70.4" width="35.25" height="17.6" rx="0" fill="none" stroke="#FFFF00" stroke-width="3"/>
+<text x="74.5" y="81.4" font-family="'Roboto Mono', Consolas, monospace" font-size="9" font-weight="500" fill="#FFFF00" text-anchor="start">bache_leve 0.58</text>
+</svg></g>
+<rect x="28" y="586" width="11" height="11" rx="0" fill="none" stroke="#FFFF00" stroke-width="2.5"/>
+<text x="45" y="595" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C9D1D9" text-anchor="start">Leve</text>
+<rect x="88" y="586" width="11" height="11" rx="0" fill="none" stroke="#FF0000" stroke-width="2.5"/>
+<text x="105" y="595" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C9D1D9" text-anchor="start">Severo</text>
+<text x="332" y="595" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C9D1D9" text-anchor="end">Imagen anotada</text>
+</g>
+<text x="16" y="638" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5560" text-anchor="start" letter-spacing="1">DETECCIONES · 3</text>
+<rect x="16.5" y="648.5" width="327" height="230" rx="16" fill="#FFFFFF" stroke="#D5DBE1" stroke-width="1"/>
+<rect x="32" y="664" width="40" height="40" rx="8" fill="#C62828"/>
+<g transform="translate(41,673) scale(0.9166666666666666)"><path d="M8.2 3h7.6L21 8.2v7.6L15.8 21H8.2L3 15.8V8.2z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><path d="M9 9l6 6M15 9l-6 6" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/></g>
+<text x="88" y="679" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1F25" text-anchor="start">Bache severo</text>
+<rect x="88" y="690" width="176" height="6" rx="3" fill="#E7EBEF"/>
+<rect x="88" y="690" width="160.16" height="6" rx="3" fill="#C62828"/>
+<text x="328" y="690" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1A1F25" text-anchor="end">91 %</text>
+<rect x="16" y="720" width="328" height="1" rx="0" fill="#D5DBE1"/>
+<rect x="32" y="737" width="40" height="40" rx="8" fill="#F2B400"/>
+<g transform="translate(41,746) scale(0.9166666666666666)"><path d="M12 3.5L22 20.5H2z" fill="none" stroke="#4D3800" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#4D3800" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.3" fill="#4D3800"/></g>
+<text x="88" y="752" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1A1F25" text-anchor="start">Bache leve</text>
+<rect x="88" y="763" width="176" height="6" rx="3" fill="#E7EBEF"/>
+<rect x="88" y="763" width="130.24" height="6" rx="3" fill="#F2B400"/>
+<text x="328" y="763" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1A1F25" text-anchor="end">74 %</text>
+<rect x="16" y="793" width="328" height="1" rx="0" fill="#D5DBE1"/>
+<rect x="0" y="0" width="360" height="24" rx="0" fill="#173B5C"/>
+<text x="16" y="17" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="start">10:30</text>
+<path d="M300 16l7-8 7 8z" fill="#FFFFFF"/>
+<rect x="322" y="8" width="14" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="323.5" y="9.5" width="9" height="6" rx="0.5" fill="#FFFFFF"/>
+<rect x="336.5" y="10.5" width="1.8" height="4" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="24" width="360" height="64" rx="0" fill="#1F4E79"/>
+<text x="16" y="54" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="start">Road Damage Detection</text>
+<text x="16" y="73" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D3E3F3" text-anchor="start">Detección de daños en vías</text>
+<rect x="126" y="728" width="108" height="4" rx="2" fill="#1A1F25" opacity="0.35"/>
+</g></svg>

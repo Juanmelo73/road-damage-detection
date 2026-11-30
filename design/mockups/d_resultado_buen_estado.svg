@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="740" viewBox="0 0 360 740">
+<defs><clipPath id="screen"><rect width="360" height="740"/></clipPath><filter id="sombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.18"/></filter><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C7D3"/><stop offset="1" stop-color="#DDE3E8"/></linearGradient><linearGradient id="via" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E747B"/><stop offset="1" stop-color="#4E545B"/></linearGradient></defs>
+<g clip-path="url(#screen)">
+<rect x="0" y="0" width="360" height="740" rx="0" fill="#F5F6F8"/>
+<text x="16" y="112" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5560" text-anchor="start" letter-spacing="1">PASO 1 · ELIGE EL MODELO</text>
+<rect x="16.5" y="124.5" width="327" height="56" rx="12" fill="#FFFFFF" stroke="#76818C" stroke-width="1"/>
+<rect x="26" y="118" width="48" height="12" rx="0" fill="#F5F6F8"/>
+<rect x="26" y="124" width="48" height="6" rx="0" fill="#FFFFFF"/>
+<text x="30" y="128" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#4A5560" text-anchor="start">Modelo</text>
+<g transform="translate(28,140) scale(1.0)"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="#4A5560" stroke-width="2"/><rect x="10" y="10" width="4" height="4" fill="#4A5560"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3" stroke="#4A5560" stroke-width="2"/></g>
+<text x="64" y="157" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="400" fill="#1A1F25" text-anchor="start">U-Net (sin entrenar)</text>
+<g transform="translate(308,140) scale(1.0)"><path d="M7 10l5 5 5-5z" fill="#4A5560"/></g>
+<text x="16" y="206" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5560" text-anchor="start" letter-spacing="1">PASO 2 · ANALIZA UNA FOTO</text>
+<rect x="16" y="218" width="158" height="52" rx="12" fill="#1F4E79"/>
+<rect x="186" y="218" width="158" height="52" rx="12" fill="#DCE3EA"/>
+<g transform="translate(47,233) scale(0.9166666666666666)"><path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="#FFFFFF"/><circle cx="12" cy="13" r="4.2" fill="#1F4E79"/><circle cx="12" cy="13" r="2.6" fill="#FFFFFF"/></g>
+<text x="77" y="250" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#FFFFFF" text-anchor="start">Cámara</text>
+<g transform="translate(217,233) scale(0.9166666666666666)"><rect x="3" y="4" width="18" height="16" rx="2" fill="#1C2A36"/><path d="M6 17l4-5 3 3.5 2-2.5 3 4z" fill="#DCE3EA"/><circle cx="15.5" cy="8.5" r="1.6" fill="#DCE3EA"/></g>
+<text x="247" y="250" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#1C2A36" text-anchor="start">Galería</text>
+<rect x="16.5" y="294.5" width="327" height="75" rx="16" fill="#FFE6CC" stroke="#C25400" stroke-width="1"/>
+<g transform="translate(32,310) scale(1.0)"><path d="M10 3h4l5 16h-14z" fill="#C25400"/><path d="M8.6 9.5h6.8M7.3 14h9.4" stroke="#FFE6CC" stroke-width="2"/><rect x="3" y="19" width="18" height="2.5" rx="1" fill="#C25400"/></g>
+<text x="68" y="325" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5A2800" text-anchor="start">Modo prueba</text>
+<text x="68" y="344" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A2800" text-anchor="start">Este modelo no tiene pesos entrenados.</text>
+<text x="68" y="361" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#5A2800" text-anchor="start">El resultado no es real.</text>
+<rect x="16.5" y="382.5" width="327" height="91" rx="16" fill="#E2F3E7" stroke="#1E7D3A" stroke-width="1"/>
+<circle cx="60" cy="428" r="28" fill="#1E7D3A"/>
+<g transform="translate(44,412) scale(1.3333333333333333)"><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="104" y="412" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0D4A22" text-anchor="start" letter-spacing="1">DIAGNÓSTICO</text>
+<text x="104" y="440" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#0D4A22" text-anchor="start">Calle en buen estado</text>
+<text x="104" y="460" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#0D4A22" text-anchor="start">U-Net · 0 detecciones · 655 ms</text>
+<clipPath id="marco486"><rect x="16" y="486" width="328" height="184" rx="16"/></clipPath>
+<g clip-path="url(#marco486)">
+<rect x="16" y="486" width="328" height="184" rx="0" fill="#1E252C"/>
+<g transform="translate(80.0,486)">
+<svg width="200" height="150" viewBox="0 0 200 150">
+<rect x="0" y="0" width="200" height="51.00000000000001" rx="0" fill="url(#cielo)"/>
+<path d="M0 51.00000000000001 L200 51.00000000000001 L200 150 L0 150z" fill="#8C9A7E"/>
+<path d="M80.0 51.00000000000001 L120.0 51.00000000000001 L210.0 150 L-10.0 150z" fill="url(#via)"/>
+<path d="M98.3 90.60000000000001 L101.7 90.60000000000001 L101.94 98.52000000000001 L98.06 98.52000000000001z" fill="#E8E2C8" opacity="0.85"/>
+<path d="M97.82 106.44 L102.18 106.44 L102.54 118.32000000000001 L97.46 118.32000000000001z" fill="#E8E2C8" opacity="0.85"/>
+<path d="M97.16 128.22 L102.84 128.22 L103.44 148.02 L96.56 148.02z" fill="#E8E2C8" opacity="0.85"/>
+</svg></g>
+<rect x="28" y="648" width="11" height="11" rx="0" fill="none" stroke="#FFFF00" stroke-width="2.5"/>
+<text x="45" y="657" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C9D1D9" text-anchor="start">Leve</text>
+<rect x="88" y="648" width="11" height="11" rx="0" fill="none" stroke="#FF0000" stroke-width="2.5"/>
+<text x="105" y="657" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C9D1D9" text-anchor="start">Severo</text>
+<text x="332" y="657" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#C9D1D9" text-anchor="end">Imagen anotada</text>
+</g>
+<text x="16" y="700" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#4A5560" text-anchor="start" letter-spacing="1">DETECCIONES · 0</text>
+<rect x="16.5" y="710.5" width="327" height="60" rx="16" fill="#FFFFFF" stroke="#D5DBE1" stroke-width="1"/>
+<circle cx="44" cy="740" r="12" fill="#1E7D3A"/>
+<g transform="translate(34,730) scale(0.8333333333333334)"><path d="M6.5 12.5l3.5 3.5 7.5-8" stroke="#FFFFFF" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="68" y="745" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#1A1F25" text-anchor="start">No se detectaron baches.</text>
+<rect x="0" y="0" width="360" height="24" rx="0" fill="#173B5C"/>
+<text x="16" y="17" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="500" fill="#FFFFFF" text-anchor="start">10:30</text>
+<path d="M300 16l7-8 7 8z" fill="#FFFFFF"/>
+<rect x="322" y="8" width="14" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
+<rect x="323.5" y="9.5" width="9" height="6" rx="0.5" fill="#FFFFFF"/>
+<rect x="336.5" y="10.5" width="1.8" height="4" rx="0" fill="#FFFFFF"/>
+<rect x="0" y="24" width="360" height="64" rx="0" fill="#1F4E79"/>
+<text x="16" y="54" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="600" fill="#FFFFFF" text-anchor="start">Road Damage Detection</text>
+<text x="16" y="73" font-family="Roboto, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#D3E3F3" text-anchor="start">Detección de daños en vías</text>
+<rect x="126" y="728" width="108" height="4" rx="2" fill="#1A1F25" opacity="0.35"/>
+</g></svg>
